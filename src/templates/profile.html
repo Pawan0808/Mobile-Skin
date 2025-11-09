@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            overflow: hidden;
+            position: relative;
+        }
+        .background-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .floating-element {
+            position: absolute;
+            font-size: 25px;
+            opacity: 0.5;
+            animation: floatAnimation linear infinite;
+        }
+        @keyframes floatAnimation {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .profile-container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            width: 700px;
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            position: relative;
+            z-index: 10;
+        }
+        .profile-picture {
+            width: 250px; /* Increased image size */
+            height: 250px; /* Increased image size */
+            border-radius: 20px;
+            object-fit: cover;
+            border: 5px solid #667eea;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .profile-details {
+            flex: 1;
+            text-align: left;
+        }
+        .profile-details h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .profile-details p {
+            margin: 15px 0;
+            font-size: 16px;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+        .profile-details p i {
+            margin-right: 10px;
+            color: #667eea;
+            font-size: 20px;
+        }
+        .profile-details input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-top: 5px;
+            transition: border-color 0.3s ease;
+        }
+        .profile-details input:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        .profile-details input[readonly] {
+            background: #f9f9f9;
+            cursor: not-allowed;
+        }
+        .upload-image {
+            margin-top: 15px;
+        }
+        .upload-image input[type="file"] {
+            display: none;
+        }
+        .upload-image label {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #667eea;
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-size: 14px;
+        }
+        .upload-image label:hover {
+            background: #764ba2;
+        }
+        .edit-profile-btn {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            border: none;
+            color: #fff;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        .edit-profile-btn:hover {
+            background: #764ba2;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="profile-container">
+        <!-- Profile Picture and Upload Image Section -->
+        <div>
+            <img src="" alt="Profile Picture" class="profile-picture" id="profile-picture">
+            <div class="upload-image">
+                <label for="profile-image-upload">Upload Profile Image</label>
+                <input type="file" id="profile-image-upload" accept="image/*">
+            </div>
+        </div>
+
+        <!-- Profile Details -->
+        <div class="profile-details">
+            <h2>User Profile</h2>
+            <p><i class="fa fa-user"></i><input type="text" id="username" placeholder="Username" readonly></p>
+            <p><i class="fa fa-envelope"></i><input type="email" id="email" placeholder="Email" readonly></p>
+            <p><i class="fa fa-phone"></i><input type="text" id="phone" placeholder="Phone Number"></p>
+            <p><i class="fa fa-map-marker"></i><input type="text" id="street" placeholder="Street"></p>
+            <p><i class="fa fa-city"></i><input type="text" id="city" placeholder="City"></p>
+            <p><i class="fa fa-globe"></i><input type="text" id="state" placeholder="State"></p>
+            <p><i class="fa fa-map-pin"></i><input type="text" id="zip" placeholder="Zip Code"></p>
+            
+            <button type="submit" class="edit-profile-btn" onclick="saveProfile()">Save Profile</button>
+        </div>
+    </div>
+
+    <script>
+        // Hardcoded zip code data
+        const zipCodeData = {
+            "400001": { city: "Mumbai", state: "Maharashtra" },
+            "400002": { city: "Mumbai", state: "Maharashtra" },
+            "400003": { city: "Mumbai", state: "Maharashtra" },
+            "400004": { city: "Mumbai", state: "Maharashtra" },
+            "400005": { city: "Mumbai", state: "Maharashtra" },
+            "400006": { city: "Mumbai", state: "Maharashtra" },
+            "400007": { city: "Mumbai", state: "Maharashtra" },
+            "400008": { city: "Mumbai", state: "Maharashtra" },
+            "400009": { city: "Mumbai", state: "Maharashtra" },
+            "400010": { city: "Mumbai", state: "Maharashtra" },
+            // Add more zip codes as needed
+        };
+
+        // Retrieve current user data from local storage
+        const userData = JSON.parse(localStorage.getItem("currentUser"));
+
+        // Populate profile data
+        if (userData) {
+            document.getElementById("username").value = userData.username || "Not provided";
+            document.getElementById("email").value = userData.email || "Not provided";
+            document.getElementById("phone").value = userData.phone || "";
+            document.getElementById("street").value = userData.address?.street || "";
+            document.getElementById("city").value = userData.address?.city || "";
+            document.getElementById("state").value = userData.address?.state || "";
+            document.getElementById("zip").value = userData.address?.zip || "";
+            document.getElementById("profile-picture").src = userData.profilePicture || "https://via.placeholder.com/250";
+        } else {
+            alert("No user data found. Please sign up first.");
+            window.location.href = "signup.html";
+        }
+
+        // Handle profile image upload
+        const profileImageUpload = document.getElementById("profile-image-upload");
+        profileImageUpload.addEventListener("change", function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Update the profile picture
+                    document.getElementById("profile-picture").src = e.target.result;
+
+                    // Save the image to localStorage
+                    userData.profilePicture = e.target.result;
+                    localStorage.setItem("currentUser", JSON.stringify(userData));
+
+                    // Update users array in localStorage
+                    const users = JSON.parse(localStorage.getItem("users")) || [];
+                    const updatedUsers = users.map(user => {
+                        if (user.email === userData.email) {
+                            return userData;
+                        }
+                        return user;
+                    });
+                    localStorage.setItem("users", JSON.stringify(updatedUsers));
+
+                    alert("Profile image updated successfully!");
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById("zip").addEventListener("input", function() {
+        const zipCode = this.value.trim();
+        if (zipCodeData[zipCode]) {
+            document.getElementById("city").value = zipCodeData[zipCode].city;
+            document.getElementById("state").value = zipCodeData[zipCode].state;
+        } else {
+            document.getElementById("city").value = "";
+            document.getElementById("state").value = "";
+        }
+    });
+
+        // Save profile data and redirect to homepage
+        function saveProfile() {
+            const phone = document.getElementById("phone").value;
+            const street = document.getElementById("street").value;
+            const city = document.getElementById("city").value;
+            const state = document.getElementById("state").value;
+            const zip = document.getElementById("zip").value;
+
+            // Update user data
+            userData.phone = phone;
+            userData.address = {
+                street: street,
+                city: city,
+                state: state,
+                zip: zip
+            };
+
+            // Save updated user data to localStorage
+            localStorage.setItem("currentUser", JSON.stringify(userData));
+
+            // Update users array in localStorage
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+            const updatedUsers = users.map(user => {
+                if (user.email === userData.email) {
+                    return userData;
+                }
+                return user;
+            });
+            localStorage.setItem("users", JSON.stringify(updatedUsers));
+
+            // Simulate saving to backend (console log for now)
+            console.log("Saving to backend:", userData);
+
+            alert("Profile updated successfully!");
+            window.location.href = "index.html"; // Redirect to index.html
+        }
+
+        // Background animation elements
+        function createFloatingElements() {
+            const container = document.querySelector('.background-animation');
+            const items = ['🍎', '🍌', '🍇', '🍓', '🌿', '🌵', '🍊', '🍒'];
+            for (let i = 0; i < 15; i++) {
+                let element = document.createElement('div');
+                element.className = 'floating-element';
+                element.innerText = items[Math.floor(Math.random() * items.length)];
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                container.appendChild(element);
+            }
+        }
+        createFloatingElements();
+    </script>
+</body>
+</html>

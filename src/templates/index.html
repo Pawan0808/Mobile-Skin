@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="style.css">
+
+<form action="http://localhost:4001/login" method="POST">
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<!-- Remix Icon CDN -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<a href="product-details.html"></a>
+<script src="js/auth.js"></script>
+<script src="js/login.js"></script>
+
+
+
+<body>
+    <body>
+        <section class="top-txt">
+            
+                
+                    <div id="user-profile"></div>
+
+                    </div>
+                </div>
+            </section>
+            <nav class="navbar">
+                <div class="navbar-container">
+                    <input type="checkbox" name="" id="checkbox">
+                    <div class="hamburger-lines">
+                        <span class="line line1"></span>
+                        <span class="line line2"></span>
+                        <span class="line line3"></span>
+                    </div>
+
+                    <!-- Navbar -->
+
+                    
+
+
+                    <ul class="menu-items">
+    <!-- 🔹 Login Button (Before Home) -->
+    <li id="auth-buttons">
+        <a href="login.html"><i class='bx bx-user'></i> Login</a>
+    </li>
+
+    <li><a href="#home">Home</a></li>
+    <li><a href="#sellers">Shop</a></li>
+    <li><a href="#collections">Collections</a></li>
+
+    <!-- 🔹 Cart -->
+    <li>
+        <a href="#" class="cart-icon" onclick="toggleCart(event)">
+            <i class='bx bx-shopping-bag'></i>
+            <span class="cart-count">0</span>
+        </a>
+    </li>
+
+    <!-- 🔹 Cart Preview -->
+    <div id="cart-preview" class="cart-preview">
+        <div class="cart-preview-header">
+            <h3>Shopping Cart</h3>
+        </div>
+        <div id="cart-preview-items" class="cart-preview-items">
+            <!-- Cart items will be displayed here -->
+        </div>
+        <div class="cart-preview-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button onclick="checkout()" class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+</ul>
+
+
+                    
+                    
+
+           
+                        <div id="cart-preview" class="cart-preview">
+                            <div class="cart-preview-header">
+                                <h3>Shopping Cart</h3>
+                            </div>
+                            <div id="cart-preview-items" class="cart-preview-items">
+                                <!-- Cart items will be displayed here -->
+                            </div>
+                            <div class="cart-preview-footer">
+                                <div class="cart-total">
+                                    <span>Total:</span>
+                                    <span id="cart-total">$0.00</span>
+                                </div>
+                                <button onclick="checkout()" class="checkout-btn">Checkout</button>
+                            </div>
+                    </div>
+                    </ul>
+                    <div class="logo">
+                        <a href="index.html" style="text-decoration: none; color: inherit;"><h1>SkinMaster</h1></a>
+                </div>
+                </div>
+            </nav>
+        
+            <section id="home">
+            <div class="home_page">
+                <div class="home_img">
+                    <img src="skin image/Astronaut Pattern Phone Case.jpeg" alt="hero image">
+                </div>
+                <div class="home_txt">
+                    <p class="collection">NEW COLLECTION</p>
+                    <h2>Premium Phone Skins<br>Collection 2024</h2>
+                    <div class="home_label">
+                        <p>Transform your device with our premium quality phone skins.<br>Express your style with unique designs.</p>
+                        </div>
+                        <button><a href="#sellers">SHOP NOW</a><i class='bx bx-right-arrow-alt'></i></button>
+                </div>
+                </div>
+            </section>
+        
+        <section id="collections">
+                <div class="collections container">
+                    <div class="content">
+                    <img src="skin image/Dragon Ball Vegeta Silicone Phone Anime for Iphone….jpeg" alt="Anime Collection">
+                        <div class="img-content">
+                        <p>Anime Collection</p>
+                            <button><a href="#sellers">SHOP NOW</a></button>
+                        </div>
+                    </div>
+                    <div class="content2">
+                    <img src="skin image/Classic German Sports Car Tough Phone Case.jpeg" alt="Cars Collection">
+                        <div class="img-content2">
+                        <p>Cars Collection</p>
+                            <button><a href="#sellers">SHOP NOW</a></button>
+                        </div>
+                    </div>
+                    <div class="content3">
+                    <img src="skin image/Mandala Tough Phone Cases - Durable, Stylish, Boho Phone Covers for Gifts, Protection, Festivals, and Everyday Use.jpeg" alt="Mandala Collection">
+                        <div class="img-content3">
+                        <p>Mandala Collection</p>
+                            <button><a href="#sellers">SHOP NOW</a></button>
+                    </div>
+                    </div>
+                </div>
+            </section>
+    
+            <section id="sellers">
+                <div class="seller container">
+                    <h2>Best Sellers</h2>
+                    <div class="best-seller">
+                        <!-- Product 1 - Goku Skin -->
+                        <div class="best-p1">
+                            <a href="product-details.html?id=goku1&name=Dragon+Ball+Goku+Skin&price=24.99&image=skin+image/Anime+NARUTO+Phone+Case+For+iPhone+11+12+13+Pro+MAX+Mini+6+6S+7+8+Plus+X+SR+XS+MAX.jpeg&description=Premium+Dragon+Ball+Goku+themed+phone+skin+with+high-quality+print+and+durable+material">
+                                <img src="skin image/Anime NARUTO Phone Case For iPhone 11 12 13 Pro MAX Mini 6 6S 7 8 Plus X SR XS MAX.jpeg" alt="Goku Skin">
+                            </a>
+                            <div class="best-p1-txt">
+                                <div class="name-of-p">
+                                    <p>Dragon Ball Goku Skin</p>
+                                </div>
+                                <div class="rating">
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                </div>
+                                <div class="price">
+                                    &dollar;24.99
+                                </div>
+                                <div class="buy-now">
+                                    <a href="product-details.html?id=goku1&name=Dragon+Ball+Goku+Skin&price=24.99&image=skin+image/Anime+NARUTO+Phone+Case+For+iPhone+11+12+13+Pro+MAX+Mini+6+6S+7+8+Plus+X+SR+XS+MAX.jpeg&description=Premium+Dragon+Ball+Goku+themed+phone+skin+with+high-quality+print+and+durable+material" class="btn">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <!-- Product 2 - McQueen Skin -->
+                        <div class="best-p1">
+                            <a href="product-details.html?id=mcqueen1&name=Lightning+McQueen+Skin&price=19.99&image=skin+image/Kachow+Lightning+McQueen+Phone+Case.jpeg&description=Kachow!+Lightning+McQueen+inspired+phone+skin+with+vibrant+colors">
+                                <img src="skin image/Kachow Lightning McQueen Phone Case.jpeg" alt="McQueen Skin">
+                            </a>
+                            <div class="best-p1-txt">
+                                <div class="name-of-p">
+                                    <p>Lightning McQueen Skin</p>
+                                </div>
+                                <div class="rating">
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                </div>
+                                <div class="price">
+                                    &dollar;19.99
+                                </div>
+                                <div class="buy-now">
+                                    <a href="product-details.html?id=mcqueen1&name=Lightning+McQueen+Skin&price=19.99&image=skin+image/Kachow+Lightning+McQueen+Phone+Case.jpeg&description=Kachow!+Lightning+McQueen+inspired+phone+skin+with+vibrant+colors" class="btn">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <!-- Product 3 - Mandala Skin -->
+                        <div class="best-p1">
+                            <a href="product-details.html?id=mandala1&name=Floral+Mandala+Skin&price=14.99&image=skin+image/Colorful+Floral+Mandala+iPhone+Case+-+For+iPhone+14+Plus+_+D.jpeg&description=Elegant+floral+mandala+design+with+rich+colors+and+detailed+patterns">
+                                <img src="skin image/Colorful Floral Mandala iPhone Case - For iPhone 14 Plus _ D.jpeg" alt="Mandala Skin">
+                            </a>
+                            <div class="best-p1-txt">
+                                <div class="name-of-p">
+                                    <p>Floral Mandala Skin</p>
+                                </div>
+                                <div class="rating">
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bx-star'></i>
+                                </div>
+                                <div class="price">
+                                    &dollar;14.99
+                                </div>
+                                <div class="buy-now">
+                                    <a href="product-details.html?id=mandala1&name=Floral+Mandala+Skin&price=14.99&image=skin+image/Colorful+Floral+Mandala+iPhone+Case+-+For+iPhone+14+Plus+_+D.jpeg&description=Elegant+floral+mandala+design+with+rich+colors+and+detailed+patterns" class="btn">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <!-- Product 4 - One Piece Skin -->
+                        <div class="best-p1">
+                            <a href="product-details.html?id=onepiece1&name=One+Piece+Luffy+Skin&price=22.99&image=skin+image/Case+Anime+One+Piece.jpeg&description=One+Piece+inspired+phone+skin+featuring+Monkey+D.+Luffy">
+                                <img src="skin image/Case Anime One Piece.jpeg" alt="One Piece Skin">
+                            </a>
+                            <div class="best-p1-txt">
+                                <div class="name-of-p">
+                                    <p>One Piece Luffy Skin</p>
+                                </div>
+                                <div class="rating">
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                </div>
+                                <div class="price">
+                                    &dollar;22.99
+                                </div>
+                                <div class="buy-now">
+                                    <a href="product-details.html?id=onepiece1&name=One+Piece+Luffy+Skin&price=22.99&image=skin+image/Case+Anime+One+Piece.jpeg&description=One+Piece+inspired+phone+skin+featuring+Monkey+D.+Luffy" class="btn">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="seller container">
+                    <h2>New Arrivals</h2>
+                    <div class="best-seller">
+                        <!-- Product 5 - Itachi Skin -->
+                        <div class="best-p1">
+                            <a href="product-details.html?id=itachi1&name=Itachi+Uchiha+Skin&price=21.99&image=skin+image/IPhone+Cases+Mitsubishi+Lancer+Evo+10+Red+-+Etsy.jpeg&description=Naruto's+Itachi+Uchiha+in+his+signature+Akatsuki+cloak">
+                                <img src="skin image/IPhone Cases Mitsubishi Lancer Evo 10 Red - Etsy.jpeg" alt="Itachi Skin">
+                            </a>
+                            <div class="best-p1-txt">
+                                <div class="name-of-p">
+                                    <p>Itachi Uchiha Skin</p>
+                                </div>
+                                <div class="rating">
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                </div>
+                                <div class="price">
+                                    &dollar;21.99
+                                </div>
+                                <div class="buy-now">
+                                    <a href="product-details.html?id=itachi1&name=Itachi+Uchiha+Skin&price=21.99&image=skin+image/IPhone+Cases+Mitsubishi+Lancer+Evo+10+Red+-+Etsy.jpeg&description=Naruto's+Itachi+Uchiha+in+his+signature+Akatsuki+cloak" class="btn">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <!-- Product 6 - Taycan Skin -->
+                        <div class="best-p1">
+                            <a href="product-details.html?id=taycan1&name=Porsche+Taycan+Skin&price=18.99&image=skin+image/Electric+Car+Phone+Case+_+Taycan.jpeg&description=Sleek+Porsche+Taycan+electric+car+design+phone+skin">
+                                <img src="skin image/Electric Car Phone Case _ Taycan.jpeg" alt="Taycan Skin">
+                            </a>
+                            <div class="best-p1-txt">
+                                <div class="name-of-p">
+                                    <p>Porsche Taycan Skin</p>
+                                </div>
+                                <div class="rating">
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bx-star'></i>
+                                </div>
+                                <div class="price">
+                                    &dollar;18.99
+                                </div>
+                                <div class="buy-now">
+                                    <a href="product-details.html?id=taycan1&name=Porsche+Taycan+Skin&price=18.99&image=skin+image/Electric+Car+Phone+Case+_+Taycan.jpeg&description=Sleek+Porsche+Taycan+electric+car+design+phone+skin" class="btn">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <!-- Product 7 - Flower Skin -->
+                        <div class="best-p1">
+                            <a href="product-details.html?id=flower1&name=Pressed+Flowers+Skin&price=16.99&image=skin+image/Elegant+Pressed+Flowers+Pattern+for+iPhone+and+Samsung+Case.jpeg&description=Delicate+pressed+flowers+arrangement+on+a+neutral+background">
+                                <img src="skin image/Elegant Pressed Flowers Pattern for iPhone and Samsung Case.jpeg" alt="Flower Skin">
+                            </a>
+                            <div class="best-p1-txt">
+                                <div class="name-of-p">
+                                    <p>Pressed Flowers Skin</p>
+                                </div>
+                                <div class="rating">
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                </div>
+                                <div class="price">
+                                    &dollar;16.99
+                                </div>
+                                <div class="buy-now">
+                                    <a href="product-details.html?id=flower1&name=Pressed+Flowers+Skin&price=16.99&image=skin+image/Elegant+Pressed+Flowers+Pattern+for+iPhone+and+Samsung+Case.jpeg&description=Delicate+pressed+flowers+arrangement+on+a+neutral+background" class="btn">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <!-- Product 8 - Deadpool Skin -->
+                        <div class="best-p1">
+                            <a href="product-details.html?id=deadpool1&name=Deadpool+Skin&price=20.99&image=skin+image/Deadpool+Tough+Phone+Case.jpeg&description=Merc+with+a+Mouth+in+all+his+glory+on+this+phone+skin">
+                                <img src="skin image/Deadpool Tough Phone Case.jpeg" alt="Deadpool Skin">
+                            </a>
+                            <div class="best-p1-txt">
+                                <div class="name-of-p">
+                                    <p>Deadpool Skin</p>
+                                </div>
+                                <div class="rating">
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                    <i class='bx bxs-star'></i>
+                                </div>
+                                <div class="price">
+                                    &dollar;20.99
+                                </div>
+                                <div class="buy-now">
+                                    <a href="product-details.html?id=deadpool1&name=Deadpool+Skin&price=20.99&image=skin+image/Deadpool+Tough+Phone+Case.jpeg&description=Merc+with+a+Mouth+in+all+his+glory+on+this+phone+skin" class="btn">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    
+        <section id="contact">
+            <div class="contact container">
+                <h2>Contact Us</h2>
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+                        <p>Have questions about our products? We're here to help!</p>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class='bx bx-envelope'></i>
+                                <span>support@skinmaster.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class='bx bx-phone'></i>
+                                <span>+1 (555) 123-4567</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class='bx bx-map'></i>
+                                <span>123 Design Street, Creative City, 12345</span>
+                            </div>
+                            <div class="social-links">
+                                <a href="#"><i class='bx bxl-facebook'></i></a>
+                                <a href="#"><i class='bx bxl-instagram'></i></a>
+                                <a href="#"><i class='bx bxl-twitter'></i></a>
+                            </div>
+                </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Send us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <input type="text" id="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="email" placeholder="Your Email" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="subject" placeholder="Subject" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="message" placeholder="Your Message" required></textarea>
+                    </div>
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <style>
+            
+        </style>
+    
+        <script>
+            function checkout() {
+                window.location.href = 'cart.html?fromCart=true';
+            }
+    
+            // Initialize cart count from localStorage
+            window.onload = function() {
+                // Check if this is a new session
+                if (!sessionStorage.getItem('sessionStarted')) {
+                    // Clear cart data when starting a new session
+                    localStorage.removeItem('cartItems');
+                    sessionStorage.setItem('sessionStarted', 'true');
+                }
+    
+                const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+                const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+                const cartCountElement = document.querySelector('.cart-count');
+                if (cartCountElement) {
+                cartCountElement.textContent = cartCount;
+                }
+                updateCartPreview();
+    
+                const fromCart = urlParams.get('fromCart');
+                if (fromCart === 'true') {
+                    // Load cart items summary instead of single product
+                    loadCartSummary();
+                } else {
+                    // Load single product summary
+                    loadProductSummary();
+                }
+            }
+    
+            function toggleCart(event) {
+                event.preventDefault();
+                const cartPreview = document.getElementById('cart-preview');
+                cartPreview.style.display = cartPreview.style.display === 'block' ? 'none' : 'block';
+                updateCartPreview();
+            }
+    
+            function updateCartPreview() {
+                const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+                const cartPreviewItems = document.getElementById('cart-preview-items');
+                const cartTotal = document.getElementById('cart-total');
+        
+        if (cartItems.length === 0) {
+                    cartPreviewItems.innerHTML = '<div class="empty-cart-message">Your cart is empty</div>';
+                    cartTotal.textContent = '$0.00';
+                    return;
+                }
+    
+                let total = 0;
+                cartPreviewItems.innerHTML = cartItems.map((item, index) => {
+                    const price = parseFloat(item.price.replace('$', ''));
+                    total += price * item.quantity;
+                    return `
+                        <div class="cart-preview-item">
+                            <img src="${item.image}" alt="${item.name}">
+                            <div class="cart-preview-item-details">
+                                <div class="cart-preview-item-name">${item.name}</div>
+                                <div class="cart-preview-item-price">
+                                    ${item.quantity} x ${item.price} (${item.size})
+                                </div>
+                            </div>
+                            <div class="cart-preview-item-remove" onclick="removeFromCart(${index})">
+                                <i class='bx bx-x'></i>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+    
+                cartTotal.textContent = `$${total.toFixed(2)}`;
+            }
+    
+            function removeFromCart(index) {
+                const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+                const removedItem = cartItems[index];
+                cartItems.splice(index, 1);
+                
+                // Update cart count based on actual items
+                const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+                localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                
+                const cartCountElement = document.querySelector('.cart-count');
+                if (cartCountElement) {
+                    cartCountElement.textContent = cartCount;
+                }
+                
+                updateCartPreview();
+            }
+    
+            // Close cart preview when clicking outside
+            document.addEventListener('click', function(event) {
+                const cartPreview = document.getElementById('cart-preview');
+                const cartIcon = document.querySelector('.cart-icon');
+                
+                if (!cartPreview.contains(event.target) && !cartIcon.contains(event.target)) {
+                    cartPreview.style.display = 'none';
+                }
+            });
+    
+            // Add contact form submission handler
+          
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    // your logic here
+  });
+});
+<!-- Your HTML content -->
+
+    
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  // your logic here
+});
+
+
+
+
+
+
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // Show success message (in a real application, you would send this to a server)
+                alert('Thank you for your message! We will get back to you soon.');
+                
+                // Clear form
+                this.reset();
+            
+    
+            function loadCartSummary() {
+                const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+                const productSummary = document.getElementById('productSummary');
+                let total = 0;
+    
+                // ... displays all cart items with their images, names, quantities, and prices ...
+            }
+        </script>
+    
+        <footer>
+            <div class="footer-container container">
+                <div class="content_1">
+                    <h1>SkinMaster</h1>
+                    <p>Premium quality phone skins<br>for every style and personality.</p>
+                    <img src="https://i.postimg.cc/Nj9dgJ98/cards.png" alt="cards">
+                </div>
+                <div class="content_2">
+                    <h4>CATEGORIES</h4>
+                    <a href="#sellers">Anime Skins</a>
+                    <a href="#sellers">Car Skins</a>
+                    <a href="#sellers">Mandala Skins</a>
+                    <a href="#sellers">Custom Skins</a>
+                </div>
+                <div class="content_3">
+                    <h4>INFORMATION</h4>
+                    <a href="#cart">Shopping Cart</a>
+                    <a href="#">Payment Methods</a>
+                    <a href="#">Shipping Info</a>
+                    <a href="#">Returns & Exchange</a>
+                </div>
+                <div class="content_4">
+                    <h4>NEWSLETTER</h4>
+                    <p>Subscribe to get special offers<br>and new design updates!</p>
+                    <div class="f-mail">
+                        <input type="email" placeholder="Your Email">
+                        <i class='bx bx-envelope'></i>
+                    </div>
+                    <hr>
+                </div>
+            </div>
+            <div class="f-design">
+                <div class="f-design-txt container">
+                    <p>© 2024 SkinMaster. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </body>
+    </html>

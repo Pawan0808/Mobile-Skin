@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart Popup</title>
+    <style>
+        /* Popup styling */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            background: #fff;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .popup-product {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .popup-product img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .view-cart-btn {
+            display: block;
+            background-color: #009688;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .continue-shopping {
+            display: block;
+            margin-top: 10px;
+            color: #009688;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <button onclick="addToCart()">Add to Cart</button>
+
+    <!-- Popup Container -->
+    <div id="cartPopup" class="popup">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closePopup()">&times;</span>
+            <h3>JUST ADDED TO YOUR CART</h3>
+            <div class="popup-product">
+                <img id="popupProductImage" src="" alt="Product Image">
+                <div class="popup-product-info">
+                    <p id="popupProductName"></p>
+                    <p><strong>Qty:</strong> <span id="popupProductQty">1</span></p>
+                </div>
+            </div>
+            <button class="view-cart-btn" onclick="viewCart()">VIEW CART (<span id="cartCount">0</span>)</button>
+            <a href="#" class="continue-shopping" onclick="closePopup()">Continue shopping</a>
+        </div>
+    </div>
+
+    <script>
+        function showPopup(productName, productImage, quantity) {
+            document.getElementById("popupProductName").innerText = productName;
+            document.getElementById("popupProductImage").src = productImage;
+            document.getElementById("popupProductQty").innerText = quantity;
+
+            let cartCount = parseInt(document.getElementById("cartCount").innerText) + quantity;
+            document.getElementById("cartCount").innerText = cartCount;
+
+            document.getElementById("cartPopup").style.display = "block";
+
+            // Auto-hide popup after 3 seconds
+            setTimeout(() => {
+                closePopup();
+            }, 3000);
+        }
+
+        function closePopup() {
+            document.getElementById("cartPopup").style.display = "none";
+        }
+
+        function viewCart() {
+            window.location.href = "cart.html"; // Change URL to your cart page
+        }
+
+        // Example function when user clicks "Add to Cart"
+        function addToCart() {
+            let productName = "Hydrogel Screen Protector for Every Model"; // Replace with dynamic data
+            let productImage = "https://via.placeholder.com/50"; // Replace with actual image URL
+            let quantity = 1;
+
+            showPopup(productName, productImage, quantity);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Methods - SkinMaster</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000;
+            --secondary: #333;
+            --accent: #4e54c8;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f7;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .payment-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .payment-header p {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .payment-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            padding: 0 2rem;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light);
+            border: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .step.active .step-number {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background-color: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .step-title {
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .step.active .step-title {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .step-connector {
+            position: absolute;
+            top: 20px;
+            left: -50%;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary);
+            z-index: -1;
+        }
+
+        .step.completed .step-connector {
+            background-color: var(--success);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .payment-card.selected {
+            border-color: var(--accent);
+            background-color: rgba(78, 84, 200, 0.05);
+        }
+
+        .payment-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .payment-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .payment-card p {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3a41b5;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(78, 84, 200, 0.1);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .order-summary {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .order-summary h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .product-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 1rem;
+        }
+
+        .product-name {
+            font-weight: 500;
+        }
+
+        .product-price {
+            font-weight: 600;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .payment-steps {
+                flex-wrap: wrap;
+            }
+            
+            .step {
+                padding: 0 1rem;
+                margin-bottom: 1rem;
+            }
+            
+            .step-connector {
+                display: none;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="payment-header">
+            <h1>Select Payment Method</h1>
+            <p>Choose your preferred payment option to complete your purchase</p>
+        </div>
+
+        <div class="payment-steps">
+            <div class="step completed">
+                <div class="step-number">1</div>
+                <div class="step-title">Cart</div>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step completed">
+                <div class="step-number">2</div>
+                <div class="step-title">Details</div>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step active">
+                <div class="step-number">3</div>
+                <div class="step-title">Payment</div>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-title">Confirmation</div>
+            </div>
+        </div>
+
+        <div class="order-summary">
+            <h2>Order Summary</h2>
+            <div id="product-list">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+            <div class="summary-item">
+                <span>Subtotal</span>
+                <span id="subtotal">$0.00</span>
+            </div>
+            <div class="summary-item">
+                <span>Shipping</span>
+                <span>Free</span>
+            </div>
+            <div class="summary-item">
+                <span>Tax</span>
+                <span id="tax">$0.00</span>
+            </div>
+            <div class="summary-item summary-total">
+                <span>Total</span>
+                <span id="total">$0.00</span>
+            </div>
+        </div>
+
+        <div class="payment-methods">
+            <div class="payment-card selected" onclick="selectPaymentMethod('upi')">
+                <i class='bx bx-mobile-alt payment-icon'></i>
+                <h3>UPI Payment</h3>
+                <p>Instant payment using UPI apps like Google Pay, PhonePe, Paytm</p>
+                <a href="#" class="btn btn-primary">Pay with UPI</a>
+            </div>
+
+            <div class="payment-card" onclick="selectPaymentMethod('card')">
+                <i class='bx bx-credit-card payment-icon'></i>
+                <h3>Credit/Debit Card</h3>
+                <p>Pay using Visa, Mastercard, Rupay, or other credit/debit cards</p>
+                <a href="#" class="btn btn-outline">Pay with Card</a>
+            </div>
+
+            <div class="payment-card" onclick="selectPaymentMethod('cod')">
+                <i class='bx bx-package payment-icon'></i>
+                <h3>Cash on Delivery</h3>
+                <p>Pay cash when your order is delivered to your doorstep</p>
+                <a href="#" class="btn btn-outline">Select COD</a>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="cart.html" class="btn btn-outline">Back to Cart</a>
+            <button class="btn btn-primary" onclick="proceedToPayment()">Continue to Payment</button>
+        </div>
+    </div>
+
+    <script>
+        // API endpoint - replace with your actual backend endpoint
+        const API_URL = 'https://your-api-endpoint.com/api/cart';
+        
+        // Function to parse URL parameters
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                cartId: params.get('cartId'),
+                redirectFrom: params.get('from')
+            };
+        }
+
+        // Function to fetch cart data from backend
+        async function fetchCartData(cartId) {
+            try {
+                const url = cartId ? `${API_URL}?cartId=${cartId}` : API_URL;
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        // 'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch cart data');
+                }
+                
+                const data = await response.json();
+                return data.items || [];
+            } catch (error) {
+                console.error('Error fetching cart:', error);
+                return JSON.parse(localStorage.getItem('cart')) || [];
+            }
+        }
+
+        // Display cart items in the order summary
+        function displayCartItems(cart) {
+            const productList = document.getElementById('product-list');
+            productList.innerHTML = '';
+            
+            cart.forEach(item => {
+                const productItem = document.createElement('div');
+                productItem.className = 'product-item';
+                
+                productItem.innerHTML = `
+                    <div class="product-info">
+                        <img src="${item.image}" alt="${item.name}" class="product-image">
+                        <div>
+                            <div class="product-name">${item.name}</div>
+                            <div>Qty: ${item.quantity}</div>
+                        </div>
+                    </div>
+                    <div class="product-price">$${(item.price * item.quantity).toFixed(2)}</div>
+                `;
+                
+                productList.appendChild(productItem);
+            });
+        }
+
+        // Calculate and display order totals
+        function calculateTotals(cart) {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const taxRate = 0.09; // 9% tax - you might fetch this from backend based on location
+            const tax = subtotal * taxRate;
+            const total = subtotal + tax;
+            
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+            
+            // Store total amount for payment processing
+            sessionStorage.setItem('totalAmount', total.toFixed(2));
+        }
+
+        // Handle payment method selection
+        let selectedMethod = 'upi';
+        
+        function selectPaymentMethod(method) {
+            selectedMethod = method;
+            const cards = document.querySelectorAll('.payment-card');
+            
+            cards.forEach(card => {
+                if (card.getAttribute('onclick').includes(method)) {
+                    card.classList.add('selected');
+                    const btn = card.querySelector('.btn');
+                    btn.classList.remove('btn-outline');
+                    btn.classList.add('btn-primary');
+                    btn.textContent = method === 'cod' ? 'Select COD' : `Pay with ${method.toUpperCase()}`;
+                } else {
+                    card.classList.remove('selected');
+                    const btn = card.querySelector('.btn');
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('btn-outline');
+                    btn.textContent = method === 'cod' ? 'Select COD' : `Pay with ${card.querySelector('h3').textContent.split('/')[0]}`;
+                }
+            });
+        }
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', async function() {
+            const { cartId, redirectFrom } = getUrlParams();
+            
+            // Check if we're redirected from cart page
+            if (redirectFrom === 'cart') {
+                // Clear any existing cart data in sessionStorage
+                sessionStorage.removeItem('checkoutCart');
+            }
+            
+            // Try to get cart from sessionStorage first (preserves data during payment process)
+            let cart = JSON.parse(sessionStorage.getItem('checkoutCart'));
+            
+            // If no cart in sessionStorage, fetch from backend or localStorage
+            if (!cart) {
+                cart = await fetchCartData(cartId);
+                
+                // If still empty, use sample data (in a real app, you'd redirect to cart)
+                if (cart.length === 0) {
+                    cart = [
+                        {
+                            id: 1,
+                            name: "SkinMaster Cleansing Gel",
+                            price: 29.99,
+                            quantity: 1,
+                            image: "https://via.placeholder.com/60?text=Cleanser"
+                        },
+                        {
+                            id: 2,
+                            name: "SkinMaster Hydrating Serum",
+                            price: 34.99,
+                            quantity: 1,
+                            image: "https://via.placeholder.com/60?text=Serum"
+                        },
+                        {
+                            id: 3,
+                            name: "SkinMaster Daily Moisturizer",
+                            price: 24.99,
+                            quantity: 1,
+                            image: "https://via.placeholder.com/60?text=Moisturizer"
+                        }
+                    ];
+                }
+                
+                // Store cart in sessionStorage for the payment process
+                sessionStorage.setItem('checkoutCart', JSON.stringify(cart));
+            }
+            
+            displayCartItems(cart);
+            calculateTotals(cart);
+        });
+
+        // Handle payment process initiation
+        async function proceedToPayment() {
+            const { cartId } = getUrlParams();
+            const totalAmount = sessionStorage.getItem('totalAmount');
+            const cart = JSON.parse(sessionStorage.getItem('checkoutCart'));
+            
+            // Prepare payment data to send to backend
+            const paymentData = {
+                paymentMethod: selectedMethod,
+                amount: totalAmount,
+                currency: 'USD',
+                items: cart,
+                cartId: cartId || null
+            };
+            
+            try {
+                const response = await fetch('https://your-api-endpoint.com/api/payments/create', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        // 'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    },
+                    body: JSON.stringify(paymentData)
+                });
+                
+                const data = await response.json();
+                
+                // Build redirect URL with cartId and paymentId
+                const params = new URLSearchParams();
+                if (cartId) params.append('cartId', cartId);
+                params.append('paymentId', data.paymentId);
+                
+                switch(selectedMethod) {
+                    case 'upi':
+                        window.location.href = `payment-upi.html?${params.toString()}`;
+                        break;
+                    case 'card':
+                        window.location.href = `payment-card.html?${params.toString()}`;
+                        break;
+                    case 'cod':
+                        window.location.href = `payment-cod.html?${params.toString()}`;
+                        break;
+                }
+                
+            } catch (error) {
+                console.error('Payment initiation failed:', error);
+                alert('Failed to initiate payment. Please try again.');
+            }
+        }
+    </script>
+</body>
+</html>

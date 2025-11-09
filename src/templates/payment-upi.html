@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Payment - SkinMaster</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000;
+            --secondary: #333;
+            --accent: #4e54c8;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f7;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .payment-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .payment-header p {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .payment-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            padding: 0 2rem;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light);
+            border: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .step.active .step-number {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background-color: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .step-title {
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .step.active .step-title {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .step-connector {
+            position: absolute;
+            top: 20px;
+            left: -50%;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary);
+            z-index: -1;
+        }
+
+        .step.completed .step-connector {
+            background-color: var(--success);
+        }
+
+        .payment-container {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .payment-details {
+            flex: 1;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .payment-details h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .upi-methods {
+            margin-bottom: 2rem;
+        }
+
+        .upi-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upi-option:hover {
+            border-color: var(--accent);
+        }
+
+        .upi-option.selected {
+            border-color: var(--accent);
+            background-color: rgba(78, 84, 200, 0.05);
+        }
+
+        .upi-icon {
+            width: 40px;
+            height: 40px;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .upi-option img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            margin-right: 1rem;
+        }
+
+        .upi-option .details {
+            flex: 1;
+        }
+
+        .upi-option h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .upi-option p {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(78, 84, 200, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3a41b5;
+            transform: translateY(-2px);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .order-summary {
+            width: 350px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 2rem;
+        }
+
+        .order-summary h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .product-item {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+
+        .product-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .product-price {
+            color: var(--secondary);
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .payment-steps {
+                flex-wrap: wrap;
+            }
+            
+            .step {
+                padding: 0 1rem;
+                margin-bottom: 1rem;
+            }
+            
+            .step-connector {
+                display: none;
+            }
+            
+            .payment-container {
+                flex-direction: column;
+            }
+            
+            .order-summary {
+                width: 100%;
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="payment-header">
+            <h1>UPI Payment</h1>
+            <p>Complete your payment using any UPI app</p>
+        </div>
+
+        <div class="payment-steps">
+            <div class="step completed">
+                <div class="step-number">1</div>
+                <div class="step-title">Cart</div>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step completed">
+                <div class="step-number">2</div>
+                <div class="step-title">Details</div>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step completed">
+                <div class="step-number">3</div>
+                <div class="step-title">Payment</div>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step active">
+                <div class="step-number">4</div>
+                <div class="step-title">Confirmation</div>
+            </div>
+        </div>
+
+        <div class="payment-container">
+            <div class="payment-details">
+                <h2>Select UPI App</h2>
+                
+                <div class="upi-methods">
+                    <div class="upi-option selected" onclick="selectUPI('google-pay')">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Google_Pay_%28GPay%29_Logo.svg/512px-Google_Pay_%28GPay%29_Logo.svg.png" alt="Google Pay">
+                        <div class="details">
+                            <h4>Google Pay</h4>
+                            <p>Recommended for instant payments</p>
+                        </div>
+                        <i class='bx bx-check-circle' style="color: var(--success); font-size: 1.5rem;"></i>
+                    </div>
+                    
+                    <div class="upi-option" onclick="selectUPI('phonepe')">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/PhonePe_Logo.svg/2560px-PhonePe_Logo.svg.png" alt="PhonePe">
+                        <div class="details">
+                            <h4>PhonePe</h4>
+                            <p>Secure and fast UPI payments</p>
+                        </div>
+                        <i class='bx bx-check-circle' style="color: #eee; font-size: 1.5rem;"></i>
+                    </div>
+                    
+                    <div class="upi-option" onclick="selectUPI('paytm')">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Paytm_logo.png/640px-Paytm_logo.png" alt="Paytm">
+                        <div class="details">
+                            <h4>Paytm</h4>
+                            <p>UPI, wallet and card payments</p>
+                        </div>
+                        <i class='bx bx-check-circle' style="color: #eee; font-size: 1.5rem;"></i>
+                    </div>
+                    
+                    <div class="upi-option" onclick="selectUPI('other')">
+                        <i class='bx bx-mobile-alt upi-icon'></i>
+                        <div class="details">
+                            <h4>Other UPI Apps</h4>
+                            <p>BHIM, Amazon Pay, etc.</p>
+                        </div>
+                        <i class='bx bx-check-circle' style="color: #eee; font-size: 1.5rem;"></i>
+                    </div>
+                </div>
+                
+                <h2>Enter UPI Details</h2>
+                <div class="form-group">
+                    <label for="upi-id">UPI ID</label>
+                    <input type="text" id="upi-id" placeholder="yourname@upi">
+                </div>
+                
+                <button class="btn btn-primary btn-block" onclick="processUPIPayment()">
+                    <i class='bx bx-rupee'></i> Pay $98.07
+                </button>
+                
+                <div class="action-buttons">
+                    <a href="payment.html" class="btn btn-outline">Back to Payment Methods</a>
+                </div>
+            </div>
+            
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                
+                <div class="product-item">
+                    <img src="skin image/Anime NARUTO Phone Case For iPhone 11 12 13 Pro MAX Mini 6 6S 7 8 Plus X SR XS MAX.jpeg" alt="Product" class="product-image">
+                    <div class="product-details">
+                        <div class="product-name">Dragon Ball Goku Skin</div>
+                        <div class="product-price">$24.99</div>
+                        <div class="product-quantity">Qty: 1</div>
+                    </div>
+                </div>
+                
+                <div class="product-item">
+                    <img src="skin image/Kachow Lightning McQueen Phone Case.jpeg" alt="Product" class="product-image">
+                    <div class="product-details">
+                        <div class="product-name">Lightning McQueen Skin</div>
+                        <div class="product-price">$19.99</div>
+                        <div class="product-quantity">Qty: 1</div>
+                    </div>
+                </div>
+                
+                <div class="product-item">
+                    <img src="skin image/Colorful Floral Mandala iPhone Case - For iPhone 14 Plus _ D.jpeg" alt="Product" class="product-image">
+                    <div class="product-details">
+                        <div class="product-name">Floral Mandala Skin</div>
+                        <div class="product-price">$14.99</div>
+                        <div class="product-quantity">Qty: 1</div>
+                    </div>
+                </div>
+                
+                <div class="summary-item">
+                    <span>Subtotal</span>
+                    <span>$89.97</span>
+                </div>
+                <div class="summary-item">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-item">
+                    <span>Tax</span>
+                    <span>$8.10</span>
+                </div>
+                <div class="summary-item summary-total">
+                    <span>Total</span>
+                    <span>$98.07</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedUPI = 'google-pay';
+        
+        function selectUPI(upi) {
+            selectedUPI = upi;
+            const options = document.querySelectorAll('.upi-option');
+            
+            options.forEach(option => {
+                if (option.getAttribute('onclick').includes(upi)) {
+                    option.classList.add('selected');
+                    option.querySelector('.bx-check-circle').style.color = 'var(--success)';
+                } else {
+                    option.classList.remove('selected');
+                    option.querySelector('.bx-check-circle').style.color = '#eee';
+                }
+            });
+        }
+        
+        function processUPIPayment() {
+            const upiId = document.getElementById('upi-id').value;
+            
+            if (!upiId) {
+                alert('Please enter your UPI ID');
+                return;
+            }
+            
+            // In a real app, you would process the payment here
+            // For demo, we'll simulate a successful payment
+            window.location.href = 'payment-success.html?method=upi';
+        }
+    </script>
+</body>
+</html>
